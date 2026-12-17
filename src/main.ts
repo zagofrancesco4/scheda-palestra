@@ -10,6 +10,7 @@ import type { Route } from './router';
 import type { Scheda } from './lib/types';
 import { renderHome } from './views/home';
 import { renderPresent } from './views/present';
+import { renderEdit } from './views/edit';
 import { createDayView } from './views/day';
 import type { DayView } from './views/day';
 import { renderError, renderNotFound } from './views/error';
@@ -90,7 +91,9 @@ function render(data: Scheda, route: Route, prev: Route | null): void {
       ? renderHome(data, today)
       : route.name === 'present'
         ? renderPresent(data, today)
-        : renderNotFound();
+        : route.name === 'edit'
+          ? renderEdit()
+          : renderNotFound();
   root.replaceChildren(view);
   window.scrollTo(0, 0);
   if (prev) view.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });

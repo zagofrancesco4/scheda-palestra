@@ -104,9 +104,17 @@ blocchi[]: { id (unique per day), nome, categoria: forza|composto|isolamento|car
 - New deploy → new SW activates immediately and the page reloads (autoUpdate).
 - npm audit: 4 moderate in `workbox-build` → glob/minimatch (build-time only, not shipped).
 
+## Deploy (F6)
+
+- `.github/workflows/deploy.yml`: push to `main` (or manual) → `npm ci` → `validate` → `lint` → `build` →
+  `actions/upload-pages-artifact@v5` → `actions/deploy-pages@v5`. Pages source = GitHub Actions.
+- Invalid data fails the build → live site keeps the previous version.
+- Live URL: https://zagofrancesco4.github.io/scheda-palestra/ . Repo coordinates in `src/lib/repo.ts`
+  (owner read from `<owner>.github.io` at runtime). `#/edit` = phone editing guide (GitHub app / github.com).
+
 ## Routes (hash)
 
-`#/` home · `#/day/:dayId` · `#/day/:dayId/:blockId` (detail, F3) · `#/present` (F4) · `#/edit` (F6)
+`#/` home · `#/day/:dayId` · `#/day/:dayId/:blockId` (detail, F3) · `#/present` · `#/edit`
 
 ## Conventions
 

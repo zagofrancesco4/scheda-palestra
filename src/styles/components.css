@@ -1278,3 +1278,112 @@ html[data-route='present'] #app {
     font-size: 1.25rem;
   }
 }
+
+/* ---------- Edit ---------- */
+.view--edit {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 760px;
+}
+.view--edit code,
+.view--edit kbd {
+  font: inherit;
+  font-size: 0.92em;
+  padding: 0 4px;
+  border: 1px solid var(--c-line-strong);
+  background: var(--c-surface-1);
+  overflow-wrap: anywhere;
+}
+.view--edit kbd {
+  font-weight: 700;
+  border-bottom-width: 2px;
+}
+.view--edit a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.edit-ctas {
+  display: grid;
+  gap: var(--s-1);
+}
+.edit-sec {
+  margin-top: var(--s-4);
+}
+.steps {
+  display: grid;
+  gap: var(--s-2);
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: baseline;
+}
+.steps__n {
+  font: 700 var(--fs-md) / 1 var(--f-display);
+  color: var(--c-accent);
+}
+.hint {
+  margin-top: var(--s-2);
+  font-size: var(--fs-sm);
+  color: var(--c-text-2);
+}
+.facts {
+  display: grid;
+  gap: var(--s-2);
+}
+.facts li {
+  padding-left: var(--s-2);
+  border-left: 3px solid var(--c-line-strong);
+}
+.facts strong {
+  letter-spacing: 0.04em;
+}
+.fields {
+  width: 100%;
+  font-size: var(--fs-sm);
+}
+.fields th,
+.fields td {
+  padding: var(--s-1) var(--s-1) var(--s-1) 0;
+  border-bottom: 1px solid var(--c-line);
+  text-align: left;
+  vertical-align: top;
+}
+.fields thead th {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking);
+  color: var(--c-text-2);
+  font-weight: 400;
+}
+.fields tbody th {
+  font-weight: 400;
+  white-space: nowrap;
+}
+.example {
+  margin-top: var(--s-2);
+  padding: var(--s-2);
+  overflow-x: auto;
+  border: 1px solid var(--c-line);
+  background: var(--c-surface-1);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+}
+.example code {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+@media (min-width: 640px) {
+  .edit-ctas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.view--edit .eyebrow code {
+  text-transform: none;
+  letter-spacing: 0;
+}
+@media (max-width: 639px) {
+  .fields :is(th, td):nth-child(3) {
+    display: none;
+  }
+}
