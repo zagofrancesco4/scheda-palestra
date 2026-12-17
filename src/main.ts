@@ -5,11 +5,12 @@ import './styles/components.css';
 import { loadScheda } from './lib/data';
 import { volumeByMuscle } from './lib/calc';
 import { todayIndex } from './lib/format';
-import { startRouter } from './router';
+import { href, startRouter } from './router';
 import type { Route } from './router';
 import type { Scheda } from './lib/types';
 import { renderHome } from './views/home';
-import { renderDay } from './views/day';
+import { createDayView } from './views/day';
+import type { DayView } from './views/day';
 import { renderError, renderNotFound } from './views/error';
 
 const app = document.querySelector<HTMLElement>('#app');
@@ -28,27 +29,52 @@ function logVolume(data: Scheda): void {
   console.table(table(data.giorni));
 }
 
+let dayView: { id: string; view: DayView } | null = null;
+/** True when the open detail was pushed on top of its own day list (so "close" = history.back). */
+let detailOverList = false;
+
+function closeDetail(dayId: string): void {
+  if (detailOverList) history.back();
+  else location.replace(href.day(dayId));
+}
+
 function render(data: Scheda, route: Route, prev: Route | null): void {
   const today = todayIndex();
-  let view: HTMLElement;
-  switch (route.name) {
-    case 'home':
-      view = renderHome(data, today);
-      break;
-    case 'day': {
-      const idx = data.giorni.findIndex((g) => g.id === route.dayId);
-      view = idx >= 0 ? renderDay(data, idx, today) : renderNotFound();
-      break;
+
+  if (route.name === 'day') {
+    const idx = data.giorni.findIndex((g) => g.id === route.dayId);
+    if (idx >= 0) {
+      const sameDay = dayView?.id === route.dayId && prev?.name === 'day';
+      if (route.blockId && !(prev?.name === 'day' && prev.blockId)) {
+        detailOverList =
+          prev?.name === 'day' && prev.dayId === route.dayId && prev.blockId === null;
+      }
+      if (!sameDay || !dayView) {
+        dayView?.view.destroy();
+        const view = createDayView(data, idx, today, { onClose: () => closeDetail(route.dayId) });
+        dayView = { id: route.dayId, view };
+        root.replaceChildren(view.el);
+        window.scrollTo(0, 0);
+        if (prev && !route.blockId)
+          view.el.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
+      }
+      dayView.view.select(route.blockId);
+      if (!route.blockId && prev?.name === 'day' && prev.blockId && sameDay) {
+        // restore focus to the card that opened the detail
+        root
+          .querySelector<HTMLElement>(`#b-${CSS.escape(prev.blockId)} .block__link`)
+          ?.focus({ preventScroll: true });
+      }
+      return;
     }
-    default:
-      view = renderNotFound();
   }
+
+  dayView?.view.destroy();
+  dayView = null;
+  const view = route.name === 'home' ? renderHome(data, today) : renderNotFound();
   root.replaceChildren(view);
-  const sameDay = prev?.name === 'day' && route.name === 'day' && prev.dayId === route.dayId;
-  if (!sameDay) {
-    window.scrollTo(0, 0);
-    if (prev) view.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
-  }
+  window.scrollTo(0, 0);
+  if (prev) view.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
 }
 
 loadScheda()

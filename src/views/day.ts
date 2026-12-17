@@ -2,13 +2,18 @@ import { h } from '../components/dom';
 import { dayStats } from '../components/day-stats';
 import { weekStrip } from '../components/week-strip';
 import { blockCard } from '../components/block-card';
+import { renderDayMap, renderDetail } from '../components/detail';
+import type { DetailOptions } from '../components/detail';
 import { effectiveRest, groupBlocks, restOf } from '../lib/calc';
 import { fmtRest } from '../lib/format';
 import { href } from '../router';
 import type { Giorno, Scheda } from '../lib/types';
 
+const DESKTOP = '(min-width: 1024px)';
+
 function blockList(day: Giorno, data: Scheda): HTMLElement {
   let n = 0;
+  const letter = (k: number): string => String.fromCharCode(65 + k);
   return h(
     'ol',
     { class: 'blocks' },
@@ -23,7 +28,7 @@ function blockList(day: Giorno, data: Scheda): HTMLElement {
         h(
           'p',
           { class: 'superset__label' },
-          `SUPERSET · ${rounds} ROUNDS · REST ${fmtRest(rest)} AFTER ${String.fromCharCode(64 + group.length)}`,
+          `SUPERSET · ${rounds} ROUNDS · REST ${fmtRest(rest)} AFTER ${letter(group.length - 1)}`,
         ),
         h(
           'ol',
@@ -34,7 +39,7 @@ function blockList(day: Giorno, data: Scheda): HTMLElement {
               ++n,
               day,
               data,
-              `SUPERSET ${String.fromCharCode(65 + i)}${effectiveRest(b, day, data) === 0 ? ' → ' + String.fromCharCode(66 + i) : ''}`,
+              `SUPERSET ${letter(i)}${effectiveRest(b, day, data) === 0 ? ` → ${letter(i + 1)}` : ''}`,
             ),
           ),
         ),
@@ -43,62 +48,133 @@ function blockList(day: Giorno, data: Scheda): HTMLElement {
   );
 }
 
-export function renderDay(data: Scheda, idx: number, today: number): HTMLElement {
+export interface DayView {
+  el: HTMLElement;
+  /** Show detail for a block (null = list only). */
+  select: (blockId: string | null) => void;
+  destroy: () => void;
+}
+
+export function createDayView(
+  data: Scheda,
+  idx: number,
+  today: number,
+  opts: DetailOptions,
+): DayView {
   const day = data.giorni[idx];
-  if (!day) return h('p', null, 'Giorno non trovato.');
+  if (!day) throw new Error(`giorno ${idx} mancante`);
   const prev = data.giorni[(idx + 6) % 7];
   const next = data.giorni[(idx + 1) % 7];
   const isOff = day.tipo === 'riposo' || day.blocchi.length === 0;
+  const isToday = idx === today;
 
-  return h(
+  const pane = h('aside', { class: 'day-layout__pane', 'aria-label': 'Dettaglio esercizio' });
+  const sheet = h('dialog', { class: 'sheet', 'aria-label': 'Dettaglio esercizio' });
+  sheet.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    opts.onClose();
+  });
+  sheet.addEventListener('click', (e) => {
+    if (e.target === sheet) opts.onClose(); // backdrop
+  });
+
+  const el = h(
     'div',
     { class: 'view view--day' },
     weekStrip(data, today, idx),
     h(
-      'header',
-      { class: 'day-head' },
+      'div',
+      { class: 'day-layout' },
       h(
         'div',
-        { class: 'day-head__nav' },
-        prev
-          ? h(
-              'a',
-              {
-                class: 'icon-btn',
-                href: href.day(prev.id),
-                'aria-label': `Giorno precedente: ${prev.nome}`,
-              },
-              '←',
-            )
-          : null,
+        { class: 'day-layout__main' },
         h(
-          'p',
-          { class: 'eyebrow' },
-          idx === today ? h('span', { class: 'eyebrow__dot', 'aria-hidden': 'true' }) : null,
-          `${day.nome}${idx === today ? ' · TODAY' : ''}`,
+          'header',
+          { class: 'day-head' },
+          h(
+            'div',
+            { class: 'day-head__nav' },
+            prev
+              ? h(
+                  'a',
+                  {
+                    class: 'icon-btn',
+                    href: href.day(prev.id),
+                    'aria-label': `Giorno precedente: ${prev.nome}`,
+                  },
+                  '←',
+                )
+              : null,
+            h(
+              'p',
+              { class: 'eyebrow' },
+              isToday ? h('span', { class: 'eyebrow__dot', 'aria-hidden': 'true' }) : null,
+              `${day.nome}${isToday ? ' · TODAY' : ''}`,
+            ),
+            next
+              ? h(
+                  'a',
+                  {
+                    class: 'icon-btn',
+                    href: href.day(next.id),
+                    'aria-label': `Giorno successivo: ${next.nome}`,
+                  },
+                  '→',
+                )
+              : null,
+          ),
+          h('h1', { class: 'display', tabindex: '-1' }, day.titolo),
+          isOff ? null : dayStats(day, data),
         ),
-        next
+        isOff
           ? h(
-              'a',
-              {
-                class: 'icon-btn',
-                href: href.day(next.id),
-                'aria-label': `Giorno successivo: ${next.nome}`,
-              },
-              '→',
+              'div',
+              { class: 'off' },
+              h('p', { class: 'off__big', 'aria-hidden': 'true' }, 'OFF'),
+              h('p', null, 'RECOVERY · NO SESSION'),
             )
-          : null,
+          : blockList(day, data),
       ),
-      h('h1', { class: 'display', tabindex: '-1' }, day.titolo),
-      isOff ? null : dayStats(day, data),
+      isOff ? null : pane,
     ),
-    isOff
-      ? h(
-          'div',
-          { class: 'off' },
-          h('p', { class: 'off__big', 'aria-hidden': 'true' }, 'OFF'),
-          h('p', null, 'RECOVERY · NO SESSION'),
-        )
-      : blockList(day, data),
+    sheet,
   );
+
+  const mq = matchMedia(DESKTOP);
+  let current: string | null = null;
+
+  const select = (blockId: string | null): void => {
+    current = blockId;
+    const block = blockId ? day.blocchi.find((b) => b.id === blockId) : undefined;
+    el.querySelectorAll('.block__link[aria-current]').forEach((a) =>
+      a.removeAttribute('aria-current'),
+    );
+    if (block)
+      el.querySelector(`#b-${CSS.escape(block.id)} .block__link`)?.setAttribute(
+        'aria-current',
+        'true',
+      );
+
+    if (mq.matches) {
+      if (sheet.open) sheet.close();
+      sheet.replaceChildren();
+      pane.replaceChildren(block ? renderDetail(block, day, data, opts) : renderDayMap(day));
+      pane.scrollTop = 0;
+      return;
+    }
+    pane.replaceChildren();
+    if (!block) {
+      if (sheet.open) sheet.close();
+      return;
+    }
+    sheet.replaceChildren(renderDetail(block, day, data, opts));
+    sheet.scrollTop = 0;
+    if (!sheet.open) sheet.showModal();
+    sheet.querySelector<HTMLElement>('.detail__title')?.focus({ preventScroll: true });
+  };
+
+  const onMq = (): void => select(current);
+  mq.addEventListener('change', onMq);
+
+  return { el, select, destroy: () => mq.removeEventListener('change', onMq) };
 }

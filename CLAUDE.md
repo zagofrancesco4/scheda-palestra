@@ -7,7 +7,7 @@ Only the repo owner edits data (push access). No backend.
 
 - [x] F1 Setup — Vite + TS vanilla, ESLint + Prettier, git
 - [x] F2 Data + navigation — schema validation, home, day view
-- [ ] F3 Exercise detail (anatomy map, movement animations)
+- [x] F3 Exercise detail — anatomy map, 6 movement schemes, cues/errors, sheet/panel
 - [ ] F4 Rest timer, set tracker, presentation, print
 - [ ] F5 PWA + offline
 - [ ] F6 Deploy (GitHub Actions → Pages)
@@ -60,6 +60,23 @@ blocchi[]: { id (unique per day), nome, categoria: forza|composto|isolamento|car
   `serie × (40 s + rest)`. In a superset only the last exercise rests (others 0).
 - Today = weekday in Europe/Rome (`Intl`), index 0 = LUN = `giorni[0]`.
 - Weekly km = Σ `distanza_km` of cardio blocks named Run/Corsa.
+
+## Exercise detail (F3)
+
+- `components/detail.ts` renders one detail; `views/day.ts` shows it in a `<dialog class="sheet">` (bottom sheet,
+  < 1024 px) or in the sticky side pane (≥ 1024 px, re-evaluated on media-query change). With no exercise
+  selected the desktop pane shows the session's combined muscle map.
+- Close: Esc / × / backdrop. If the detail was opened from its own list → `history.back()`, else (deep link)
+  `location.replace(dayUrl)`. PREV/NEXT inside the detail use `location.replace` (no history growth).
+- `svg/anatomy.ts`: ONE map, front + back, built once from polygon data (left half mirrored), cloned per use.
+  Each region is `<path data-m="muscle">`; the first one carries `id="muscle"`. Pass `withIds=false` when
+  several maps are on screen at once (presentation mode). Classes `is-p` (accent) / `is-s` (accent 35%).
+- `svg/movements/engine.ts`: side-view stick figure from joint coords (`Pose`), start → end loop via SMIL
+  (hold/move/hold/return, 3.2 s), grey ghost of the end pose, dashed bar path. Paused when
+  `prefers-reduced-motion`. One file per lift, keyed by block id in `svg/movements/index.ts`:
+  front-squat, rdl, military-press, weighted-pull-up, barbell-row, bench-press.
+- `lib/coaching.ts`: 3 cues + 2 errors per block id (terse coach lines). New exercise → add an entry
+  (missing entry = section hidden).
 
 ## Routes (hash)
 
