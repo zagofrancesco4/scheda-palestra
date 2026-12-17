@@ -360,16 +360,33 @@ function figure(regions: Region[], dx: number, label: string, seen: Set<string>)
     .join('');
   return (
     `<g transform="translate(${dx} 0)">` +
+    `<ellipse class="ana__shadow" cx="50" cy="207" rx="24" ry="4.5"/>` +
     `<circle class="ana__sil" cx="50" cy="13" r="10"/><path class="ana__sil" d="${sil}"/>` +
     muscles +
     `<text class="ana__label" x="50" y="222" text-anchor="middle">${label}</text></g>`
   );
 }
 
+/**
+ * Radial gradients (objectBoundingBox → each muscle gets its own volume, lit from top-centre).
+ * Stop colours come from CSS classes (tokens). Ids are identical in every clone, so duplicates are harmless.
+ */
+const radial = (id: string, a: string, b: string, cy = 0.35): string =>
+  `<radialGradient id="${id}" cx="0.5" cy="${cy}" r="0.75"><stop offset="0" class="${a}"/><stop offset="1" class="${b}"/></radialGradient>`;
+const DEFS =
+  '<defs>' +
+  radial('ana-g-sil', 'ana-stop-sil0', 'ana-stop-sil1', 0.3) +
+  radial('ana-g-base', 'ana-stop-b0', 'ana-stop-b1') +
+  radial('ana-g-p', 'ana-stop-p0', 'ana-stop-p1') +
+  radial('ana-g-s', 'ana-stop-s0', 'ana-stop-s1') +
+  radial('ana-g-shadow', 'ana-stop-sh0', 'ana-stop-sh1', 0.5) +
+  '</defs>';
+
 const MARKUP = (() => {
   const seen = new Set<string>();
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" class="ana" viewBox="0 0 216 228" role="img">` +
+    DEFS +
     figure(FRONT, 0, 'FRONT', seen) +
     figure(BACK, 116, 'BACK', seen) +
     `</svg>`

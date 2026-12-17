@@ -20,6 +20,8 @@ export interface Movement {
   belt?: boolean;
   /** seconds per loop */
   dur?: number;
+  /** contact shadow on the floor: [centre x, half width]; default under the start-pose foot */
+  shadow?: readonly [number, number];
 }
 
 const SEGMENTS: [Joint, Joint][] = [
@@ -77,8 +79,15 @@ export function movementSvg(m: Movement, label: string): string {
     m.floor === undefined
       ? ''
       : `<line class="mv__floor" x1="0" x2="200" y1="${m.floor + 3}" y2="${m.floor + 3}"/>`;
+  const [scx, srx] = m.shadow ?? [(m.start.ankle[0] + m.start.toe[0]) / 2, 30];
+  const shadow =
+    m.floor === undefined
+      ? ''
+      : '<defs><radialGradient id="mv-g-shadow"><stop offset="0" class="ana-stop-sh0"/><stop offset="1" class="ana-stop-sh1"/></radialGradient></defs>' +
+        `<ellipse class="mv__shadow" cx="${scx}" cy="${m.floor + 3}" rx="${srx}" ry="5"/>`;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" class="mv" viewBox="${m.viewBox}" role="img" aria-label="${label}: schema del movimento, posizione iniziale e finale in loop">` +
+    shadow +
     floor +
     (m.props ?? '') +
     `<line class="mv__trace" x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}"/>` +

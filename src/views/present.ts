@@ -20,7 +20,12 @@ function column(day: Giorno, data: Scheda, isToday: boolean): HTMLElement {
   const s = [...new Set(lift.flatMap((b) => b.muscoli_secondari))];
   return h(
     'section',
-    { class: 'pcol', 'data-today': isToday, 'aria-label': `${day.nome} ${day.titolo}` },
+    {
+      class: 'pcol',
+      'data-tipo': day.tipo,
+      'data-today': isToday,
+      'aria-label': `${day.nome} ${day.titolo}`,
+    },
     h(
       'header',
       { class: 'pcol__head' },

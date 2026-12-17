@@ -1,17 +1,39 @@
 :root {
-  /* Color — one accent only. Contrast (AA) checked in CLAUDE.md. */
-  --c-bg: #0b0b0b;
-  --c-surface-1: #141414;
-  --c-surface-2: #1c1c1c;
-  --c-line: #222;
-  --c-line-strong: #333;
-  --c-text: #ededed;
-  --c-text-2: #7a7a7a; /* on --c-bg only (4.6:1) */
-  --c-text-2-raised: #8f8f8f; /* on surfaces 1/2 (≥ 5.3:1) */
-  --c-accent: #d2402a; /* large text (≥ 24px or 19px bold), fills, strokes only */
-  --c-accent-35: rgb(210 64 42 / 0.35);
+  /* ---- Color: dark bronze / burnished iron. Contrast (AA) table in CLAUDE.md. ---- */
+  --bg: #070708;
+  --surface-1: #101113;
+  --surface-2: #17191c;
+  --surface-3: #1f2226;
+  --text: #e6e4df; /* chalk — ≥ 12.5:1 on every surface, 5.2:1 on --accent */
+  --text-2: #8c8a85; /* ≥ 4.6:1 on bg … surface-3; never on --accent */
+  --line: #26292e; /* flat dividers (static elements) */
+  --steel: #3a4048; /* borders / relief of interactive plates */
+  --accent: #6b5a3e; /* dark bronze — SURFACES & BORDERS ONLY (3.0:1 as text: fails) */
+  --accent-hi: #a88b5c; /* light bronze — active / focus / checked states only */
+  --run: #2f4a5c; /* steel blue — run & cardio indicators (surfaces only) */
+  --on-hi: #070708; /* text on --accent-hi (6.2:1) */
 
-  /* Type */
+  /* ---- Depth: short sharp shadow + long soft shadow. bg < surfaces < cards < sheet ---- */
+  --elev-1: 0 1px 1px rgb(0 0 0 / 0.7), 0 4px 10px -2px rgb(0 0 0 / 0.55);
+  --elev-2: 0 2px 2px rgb(0 0 0 / 0.75), 0 12px 28px -6px rgb(0 0 0 / 0.75);
+  --elev-3: 0 4px 6px rgb(0 0 0 / 0.8), 0 28px 64px -10px rgb(0 0 0 / 0.9);
+
+  /* ---- Raised metal plate (interactive elements only) ---- */
+  --plate-hl: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --plate-press: inset 0 2px 6px rgb(0 0 0 / 0.75), inset 0 1px 1px rgb(0 0 0 / 0.6);
+  --brushed: repeating-linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.018) 0 1px,
+    transparent 1px 2px,
+    rgb(0 0 0 / 0.035) 2px 3px
+  );
+  --plate-bg: var(--brushed), linear-gradient(180deg, var(--surface-3), var(--surface-2));
+  --plate-bg-on: var(--brushed), linear-gradient(180deg, #5d4e36, var(--accent));
+  --cta-bg: var(--brushed), linear-gradient(180deg, #736241, var(--accent));
+  /* engraved numerals */
+  --emboss: 0 1px 0 rgb(255 255 255 / 0.06), 0 -1px 0 rgb(0 0 0 / 0.8);
+
+  /* ---- Type ---- */
   --f-display:
     'Oswald', 'Oswald Fallback', 'Arial Narrow', sans-serif-condensed, Impact, sans-serif;
   --f-mono: 'JetBrains Mono', 'Mono Fallback', ui-monospace, Menlo, Consolas, monospace;
@@ -24,7 +46,7 @@
   --fs-xxl: clamp(4.5rem, 24vw, 9rem);
   --tracking: 0.08em;
 
-  /* Space — 8 px grid */
+  /* ---- Space: 8 px grid ---- */
   --s-1: 8px;
   --s-2: 16px;
   --s-3: 24px;
@@ -36,7 +58,7 @@
   --tap: 44px;
   --radius: 2px;
 
-  /* Motion */
+  /* ---- Motion: transform / opacity only ---- */
   --dur: 150ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
 

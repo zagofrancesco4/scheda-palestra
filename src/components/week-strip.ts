@@ -4,7 +4,7 @@ import type { Scheda } from '../lib/types';
 
 const shortTitle = (t: string): string => {
   const w = (t.split(/[\s/+]+/)[0] ?? t).trim();
-  return w.length > 6 ? `${w.slice(0, 4)}.` : w;
+  return w.length > 5 ? `${w.slice(0, 4)}.` : w;
 };
 
 /** 7-day strip. `selected` = day being viewed (or -1), `today` = Europe/Rome weekday index. */

@@ -1,10 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#0B0B0B"/>
-  <rect x="96" y="244" width="320" height="24" fill="#EDEDED"/>
-  <rect x="140" y="156" width="36" height="200" fill="#D2402A"/>
-  <rect x="336" y="156" width="36" height="200" fill="#D2402A"/>
-  <rect x="112" y="196" width="22" height="120" fill="#D2402A"/>
-  <rect x="378" y="196" width="22" height="120" fill="#D2402A"/>
-  <rect x="182" y="232" width="10" height="48" fill="#EDEDED"/>
-  <rect x="320" y="232" width="10" height="48" fill="#EDEDED"/>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8A7550"/>
+      <stop offset="0.5" stop-color="#6B5A3E"/>
+      <stop offset="1" stop-color="#4A3E2B"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E6E4DF"/>
+      <stop offset="1" stop-color="#9A9893"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#070708"/>
+  <rect x="96" y="244" width="320" height="24" fill="url(#bar)"/>
+  <rect x="140" y="156" width="36" height="200" fill="url(#plate)"/>
+  <rect x="336" y="156" width="36" height="200" fill="url(#plate)"/>
+  <rect x="112" y="196" width="22" height="120" fill="url(#plate)"/>
+  <rect x="378" y="196" width="22" height="120" fill="url(#plate)"/>
+  <rect x="140" y="156" width="36" height="3" fill="#A88B5C"/>
+  <rect x="336" y="156" width="36" height="3" fill="#A88B5C"/>
+  <rect x="112" y="196" width="22" height="3" fill="#A88B5C"/>
+  <rect x="378" y="196" width="22" height="3" fill="#A88B5C"/>
+  <rect x="182" y="232" width="10" height="48" fill="url(#bar)"/>
+  <rect x="320" y="232" width="10" height="48" fill="url(#bar)"/>
 </svg>

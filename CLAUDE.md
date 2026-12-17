@@ -95,7 +95,7 @@ blocchi[]: { id (unique per day), nome, categoria: forza|composto|isolamento|car
 ## PWA / offline (F5)
 
 - `vite-plugin-pwa` (generateSW, `registerType: autoUpdate`, `skipWaiting` + `clientsClaim`), registered in
-  `main.ts` (prod only). Manifest in `vite.config.ts`: standalone, theme/background #0B0B0B, icons 192/512
+  `main.ts` (prod only). Manifest in `vite.config.ts`: standalone, theme/background #070708, icons 192/512
   (any + maskable, artwork inside the 80% safe zone) + SVG; `apple-touch-icon` 180 in `index.html`.
 - Caching: app shell (`js,css,html,woff2,png,svg,webmanifest`) **precached** → cache-first.
   `data/scheda.json` is NOT precached: runtime **NetworkFirst** (`scheda-data`, 4 s timeout) → edits appear on
@@ -123,16 +123,59 @@ blocchi[]: { id (unique per day), nome, categoria: forza|composto|isolamento|car
 - No UI framework, no runtime deps. SVG figures are original, hand-written.
 - Work only inside this folder. No global installs / remote creation / push without user OK.
 
-## Design system — dark, raw, minimal (industrial gym)
+## Design system — v2: dark bronze, raised plates, 3D depth (industrial gym)
 
-- Colors: bg `#0B0B0B`, surfaces `#141414` / `#1C1C1C`, grid lines `#222`, text `#EDEDED`, secondary `#7A7A7A`, single accent rust `#D2402A`. No gradients, glass, neon.
-- Texture: SVG noise ≤ 4% opacity, 1 px grid lines.
-- Type: condensed bold UPPERCASE titles (self-hosted woff2); mono / tabular-nums for numbers. "6×3" is the dominant datum.
-- Layout: radius 0–2 px, 1 px borders, 8 px grid, lots of empty space, exercise numbering `01 / 02`.
-- Copy: short gym terms (SETS, REPS, REST, TOP SET, WARM-UP, Z2). No emoji, no motivational text.
-- Motion: 120–180 ms ease-out, no bounce, honour `prefers-reduced-motion`.
-- Contrast (WCAG AA, verified): text #EDEDED ≥ 14.5:1 on all surfaces; #7A7A7A only on bg (4.59);
-  #8F8F8F on surfaces (≥ 5.27); accent #D2402A only for large text/fills/strokes (4.22 on bg);
-  white on accent button with ≥ 19 px bold label (4.66).
-- Fonts: Oswald 700 + JetBrains Mono 400/700 from @fontsource (woff2 latin, bundled by Vite).
-- Mobile-first 390 px, tap targets ≥ 44 px, iOS safe areas, WCAG AA contrast.
+### Palette (all in `src/styles/tokens.css`)
+
+| Token             | Value                       | Use                                                                     |
+| ----------------- | --------------------------- | ----------------------------------------------------------------------- |
+| `--bg`            | #070708                     | page                                                                    |
+| `--surface-1/2/3` | #101113 / #17191C / #1F2226 | panels, wells, plate gradient                                           |
+| `--text`          | #E6E4DF (chalk)             | primary text, also on bronze                                            |
+| `--text-2`        | #8C8A85                     | secondary text on bg…surface-3 (never on bronze)                        |
+| `--line`          | #26292E                     | flat dividers of STATIC elements                                        |
+| `--steel`         | #3A4048                     | borders / relief of INTERACTIVE plates                                  |
+| `--accent`        | #6B5A3E (dark bronze)       | surfaces & borders only (3.0:1 as text → never text)                    |
+| `--accent-hi`     | #A88B5C (light bronze)      | active / focus / checked / today, primary muscles, load in movement SVG |
+| `--run`           | #2F4A5C (steel blue)        | run & cardio indicators (surfaces only)                                 |
+| `--on-hi`         | #070708                     | text on `--accent-hi`                                                   |
+
+Contrast (WCAG AA, verified): text ≥ 12.6:1 on every surface, 5.23 on `--accent`, 6.34 on checked plate,
+4.65 on CTA gradient top (#736241); text-2 4.63–5.84 on bg…surface-3; accent-hi 6.24 on bg (links, focus);
+text on run badge 7.33; on-hi on accent-hi 6.24. Steel border 1.9:1 (< 3:1) is accepted: plates are
+identified by gradient + shadow + chevron + AA-contrast labels.
+
+### Interactive vs static (the main rule)
+
+- **Interactive = raised metal plate**: `.btn .icon-btn .week__day .block__link .set .timer__btn .pager .pbtn .tab
+.link-btn` share one selector list in components.css: `--plate-bg` (brushed + surface-3→surface-2 gradient),
+  1 px `--steel`, `--plate-hl` inset highlight, `--elev-1`. All selectors in the list must have equal
+  specificity (single class) so component modifiers (e.g. `.btn--accent`) can override.
+- States: hover → `--accent-hi` border, `--ty: -2px`, `--elev-2` on a `::before` layer (opacity only);
+  active → `--ty: 1px` + `--plate-press` inset; focus-visible → 2 px `--accent-hi` outline offset 2;
+  checked/current (`.set[aria-pressed=true]`, `.week__day[aria-current]`, `.tab[aria-current]`) → sunk +
+  `--plate-bg-on` bronze; selected card → sunk + accent-hi edge (no bronze fill, keeps text-2 legible).
+- Plate transform = `translateY(var(--ty)) rotateX(var(--rx)) rotateY(var(--ry))` — states and tilt only
+  change custom properties. Only transform/opacity are transitioned.
+- CTA (only solid bronze, `--cta-bg`): `.btn--accent` (OPEN SESSION) and the rest timer bar.
+- Static (stats, tags, section heads, volume table, superset box, kbd/code, columns): flat, `--line`, no shadow.
+- Navigable cards show a `→` chevron. Category badges: bronze = STRENGTH, run blue = CARDIO.
+
+### Depth / 3D (CSS + SVG only)
+
+- `--elev-1/2/3` (short sharp + long soft shadow): plates < hover < sheet/pane/timer.
+- Tilt: `components/tilt.ts`, `[data-tilt]` (exercise cards), ±4° (Y scaled down on wide cards), mouse only
+  (`hover: hover` + `pointer: fine`), `will-change` only while hovered, off with reduced motion.
+  Each `.block` has `perspective: 800px`. Touch: press state only.
+- Sheet / desktop pane / timer: `panel-in` (translateZ + scale .96 → 1), `--elev-3`, backdrop
+  `rgb(0 0 0/.6)` + `blur(6px)`.
+- Big numerals: `--emboss` text-shadow (engraved). Brushed texture (`--brushed`) only on plates.
+- Anatomy: per-muscle radial gradients (`ana-g-*`, stop colours from CSS classes), elliptical contact shadow.
+  Movement SVG: contact shadow on the floor (`shadow` override per movement), ghost in `--steel`.
+
+### Unchanged basics
+
+- Grain ≤ 4%, 1 px grid lines (`--line`). Type: Oswald 700 UPPERCASE titles, JetBrains Mono, tabular-nums.
+- Radius 2 px, 8 px grid, numbering `01 / 02`, gym copy (SETS, REST, Z2…), no emoji / motivational text.
+- Motion 120–180 ms ease-out, no bounce; `prefers-reduced-motion` disables entrances, lift and tilt.
+- Mobile-first 390 px, tap targets ≥ 44 px, iOS safe areas. Print: light theme, no shadows.

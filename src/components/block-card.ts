@@ -53,7 +53,7 @@ export function blockCard(
     { class: 'block', 'data-cat': b.categoria, id: `b-${b.id}` },
     h(
       'a',
-      { class: 'block__link', href: href.day(day.id, b.id) },
+      { class: 'block__link', href: href.day(day.id, b.id), 'data-tilt': '' },
       h('span', { class: 'block__num', 'aria-hidden': 'true' }, pad2(n)),
       h('span', { class: 'block__cat' }, ssLabel ?? CATEGORY_LABEL[b.categoria]),
       h('h3', { class: 'block__name' }, b.nome),

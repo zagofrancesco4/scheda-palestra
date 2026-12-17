@@ -15,6 +15,7 @@ import { createDayView } from './views/day';
 import type { DayView } from './views/day';
 import { renderError, renderNotFound } from './views/error';
 import { restTimer } from './components/rest-timer';
+import { initTilt } from './components/tilt';
 import { registerSW } from 'virtual:pwa-register';
 
 const app = document.querySelector<HTMLElement>('#app');
@@ -100,6 +101,7 @@ function render(data: Scheda, route: Route, prev: Route | null): void {
 }
 
 restTimer().mountIn(document.body);
+initTilt();
 
 // Service worker (prod only): app shell cache-first, scheda.json network-first. autoUpdate reloads on new deploy.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {

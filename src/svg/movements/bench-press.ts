@@ -5,6 +5,7 @@ export const benchPress: Movement = {
   viewBox: '0 -5 200 220',
   floor: 165,
   dur: 3,
+  shadow: [100, 70],
   props:
     '<rect class="mv__bench" x="28" y="128" width="96" height="7"/>' +
     '<line class="mv__prop mv__prop--thin" x1="40" x2="40" y1="135" y2="168"/>' +

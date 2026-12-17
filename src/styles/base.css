@@ -8,14 +8,14 @@
   padding: 0;
 }
 html {
-  background: var(--c-bg);
-  color: var(--c-text);
+  background: var(--bg);
+  color: var(--text);
   font: 400 var(--fs-base) / 1.5 var(--f-mono);
   font-variant-numeric: tabular-nums;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
-  scrollbar-color: var(--c-line-strong) var(--c-bg);
+  scrollbar-color: var(--steel) var(--bg);
 }
 body {
   min-height: 100dvh;
@@ -38,7 +38,7 @@ body::before {
 /* Structural grid: 1 px #222 columns every 96 px, faded. */
 body::after {
   opacity: 0.5;
-  background-image: linear-gradient(to right, var(--c-line) 1px, transparent 1px);
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
   background-size: 96px 100%;
   background-position: var(--gutter) 0;
 }
@@ -72,15 +72,15 @@ h3 {
   line-height: 1;
 }
 :focus-visible {
-  outline: 2px solid var(--c-accent);
+  outline: 2px solid var(--accent-hi);
   outline-offset: 2px;
 }
 [tabindex='-1']:focus {
   outline: none;
 }
 ::selection {
-  background: var(--c-accent);
-  color: #fff;
+  background: var(--accent);
+  color: var(--text);
 }
 .sr-only {
   position: absolute;
@@ -96,8 +96,8 @@ h3 {
   top: -100px;
   z-index: 100;
   padding: var(--s-1) var(--s-2);
-  background: var(--c-text);
-  color: var(--c-bg);
+  background: var(--text);
+  color: var(--bg);
 }
 .skip:focus {
   top: var(--s-1);
