@@ -9,9 +9,11 @@ import { href, startRouter } from './router';
 import type { Route } from './router';
 import type { Scheda } from './lib/types';
 import { renderHome } from './views/home';
+import { renderPresent } from './views/present';
 import { createDayView } from './views/day';
 import type { DayView } from './views/day';
 import { renderError, renderNotFound } from './views/error';
+import { restTimer } from './components/rest-timer';
 
 const app = document.querySelector<HTMLElement>('#app');
 if (!app) throw new Error('#app missing');
@@ -38,8 +40,19 @@ function closeDetail(dayId: string): void {
   else location.replace(href.day(dayId));
 }
 
+function markNav(route: Route): void {
+  document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => {
+    const on =
+      a.dataset['nav'] === route.name || (a.dataset['nav'] === 'home' && route.name === 'day');
+    if (on) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  document.documentElement.dataset['route'] = route.name;
+}
+
 function render(data: Scheda, route: Route, prev: Route | null): void {
   const today = todayIndex();
+  markNav(route);
 
   if (route.name === 'day') {
     const idx = data.giorni.findIndex((g) => g.id === route.dayId);
@@ -71,11 +84,18 @@ function render(data: Scheda, route: Route, prev: Route | null): void {
 
   dayView?.view.destroy();
   dayView = null;
-  const view = route.name === 'home' ? renderHome(data, today) : renderNotFound();
+  const view =
+    route.name === 'home'
+      ? renderHome(data, today)
+      : route.name === 'present'
+        ? renderPresent(data, today)
+        : renderNotFound();
   root.replaceChildren(view);
   window.scrollTo(0, 0);
   if (prev) view.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
 }
+
+restTimer().mountIn(document.body);
 
 loadScheda()
   .then((data) => {

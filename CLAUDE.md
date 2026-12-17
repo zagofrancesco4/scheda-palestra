@@ -8,7 +8,7 @@ Only the repo owner edits data (push access). No backend.
 - [x] F1 Setup — Vite + TS vanilla, ESLint + Prettier, git
 - [x] F2 Data + navigation — schema validation, home, day view
 - [x] F3 Exercise detail — anatomy map, 6 movement schemes, cues/errors, sheet/panel
-- [ ] F4 Rest timer, set tracker, presentation, print
+- [x] F4 Rest timer, set tracker, presentation, print
 - [ ] F5 PWA + offline
 - [ ] F6 Deploy (GitHub Actions → Pages)
 - [ ] F7 Final review
@@ -77,6 +77,20 @@ blocchi[]: { id (unique per day), nome, categoria: forza|composto|isolamento|car
   front-squat, rdl, military-press, weighted-pull-up, barbell-row, bench-press.
 - `lib/coaching.ts`: 3 cues + 2 errors per block id (terse coach lines). New exercise → add an entry
   (missing entry = section hidden).
+
+## Tracker, timer, presentation (F4)
+
+- `lib/tracker.ts`: localStorage `scheda:sets` = `{ date: 'YYYY-MM-DD' (Rome), done: { 'dayId/blockId': boolean[] } }`.
+  Different date → state discarded (daily reset). Emits `change` on `trackerEvents`.
+- `lib/timer.ts`: localStorage `scheda:timer` = `{ end (epoch ms), total, label }` → survives view changes and
+  reloads; ±15 s, stop. Checking a set starts it with `effectiveRest` (superset A = 0 → no timer).
+- `lib/sound.ts`: AudioContext unlocked on the set tap; the double beep is **scheduled ahead** in WebAudio
+  (so it fires on time even with throttled JS timers) and re-scheduled on ±15. `navigator.vibrate` at end.
+- `components/rest-timer.ts`: single fixed bottom bar (`restTimer()` singleton). Moved INTO the open
+  `<dialog>` (modal dialogs make the rest of the page inert) and back to `<body>` on close. "GO" state 6 s.
+- `views/present.ts` `#/present`: 7 columns (scroll-snap below 1200 px), topbar hidden, per-day muscle map
+  (`anatomy(..., withIds=false)`), FULLSCREEN (if supported) + PRINT. `@media print` (end of components.css):
+  white theme, A4 landscape, week fits one page.
 
 ## Routes (hash)
 
