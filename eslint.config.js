@@ -13,5 +13,9 @@ export default tseslint.config(
       '@typescript-eslint/consistent-type-imports': 'error',
     },
   },
+  {
+    files: ['scripts/**', 'vite.config.ts'],
+    languageOptions: { globals: { ...globals.node } },
+  },
   prettier,
 );

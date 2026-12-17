@@ -9,7 +9,7 @@ Only the repo owner edits data (push access). No backend.
 - [x] F2 Data + navigation — schema validation, home, day view
 - [x] F3 Exercise detail — anatomy map, 6 movement schemes, cues/errors, sheet/panel
 - [x] F4 Rest timer, set tracker, presentation, print
-- [ ] F5 PWA + offline
+- [x] F5 PWA + offline
 - [ ] F6 Deploy (GitHub Actions → Pages)
 - [ ] F7 Final review
 
@@ -91,6 +91,18 @@ blocchi[]: { id (unique per day), nome, categoria: forza|composto|isolamento|car
 - `views/present.ts` `#/present`: 7 columns (scroll-snap below 1200 px), topbar hidden, per-day muscle map
   (`anatomy(..., withIds=false)`), FULLSCREEN (if supported) + PRINT. `@media print` (end of components.css):
   white theme, A4 landscape, week fits one page.
+
+## PWA / offline (F5)
+
+- `vite-plugin-pwa` (generateSW, `registerType: autoUpdate`, `skipWaiting` + `clientsClaim`), registered in
+  `main.ts` (prod only). Manifest in `vite.config.ts`: standalone, theme/background #0B0B0B, icons 192/512
+  (any + maskable, artwork inside the 80% safe zone) + SVG; `apple-touch-icon` 180 in `index.html`.
+- Caching: app shell (`js,css,html,woff2,png,svg,webmanifest`) **precached** → cache-first.
+  `data/scheda.json` is NOT precached: runtime **NetworkFirst** (`scheda-data`, 4 s timeout) → edits appear on
+  reopen, last copy used offline. On the very first visit the data loads before the SW controls the page, so
+  `main.ts` re-fetches it on `controllerchange` to warm the cache.
+- New deploy → new SW activates immediately and the page reloads (autoUpdate).
+- npm audit: 4 moderate in `workbox-build` → glob/minimatch (build-time only, not shipped).
 
 ## Routes (hash)
 

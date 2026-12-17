@@ -2,7 +2,7 @@ import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
-import { loadScheda } from './lib/data';
+import { DATA_URL, loadScheda } from './lib/data';
 import { volumeByMuscle } from './lib/calc';
 import { todayIndex } from './lib/format';
 import { href, startRouter } from './router';
@@ -14,6 +14,7 @@ import { createDayView } from './views/day';
 import type { DayView } from './views/day';
 import { renderError, renderNotFound } from './views/error';
 import { restTimer } from './components/rest-timer';
+import { registerSW } from 'virtual:pwa-register';
 
 const app = document.querySelector<HTMLElement>('#app');
 if (!app) throw new Error('#app missing');
@@ -96,6 +97,20 @@ function render(data: Scheda, route: Route, prev: Route | null): void {
 }
 
 restTimer().mountIn(document.body);
+
+// Service worker (prod only): app shell cache-first, scheda.json network-first. autoUpdate reloads on new deploy.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  registerSW({ immediate: true });
+  // First visit: data was fetched before the SW controlled the page → fetch again through the SW
+  // so the network-first cache holds a copy for offline use.
+  if (!navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener(
+      'controllerchange',
+      () => void fetch(DATA_URL, { cache: 'no-cache' }).catch(() => undefined),
+      { once: true },
+    );
+  }
+}
 
 loadScheda()
   .then((data) => {
