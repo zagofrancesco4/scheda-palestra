@@ -24,10 +24,7 @@
           "avvicinamento": 0,
           "recupero_s": null,
           "muscoli_primari": [],
-          "muscoli_secondari": [
-            "core",
-            "glutei"
-          ],
+          "muscoli_secondari": ["core", "glutei"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -42,13 +39,8 @@
           "reps": "3",
           "avvicinamento": 3,
           "recupero_s": null,
-          "muscoli_primari": [
-            "quadricipiti"
-          ],
-          "muscoli_secondari": [
-            "glutei",
-            "core"
-          ],
+          "muscoli_primari": ["quadricipiti"],
+          "muscoli_secondari": ["glutei", "core"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -62,14 +54,8 @@
           "reps": "8",
           "avvicinamento": 2,
           "recupero_s": null,
-          "muscoli_primari": [
-            "femorali",
-            "glutei"
-          ],
-          "muscoli_secondari": [
-            "lombari",
-            "avambracci"
-          ],
+          "muscoli_primari": ["femorali", "glutei"],
+          "muscoli_secondari": ["lombari", "avambracci"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -83,9 +69,7 @@
           "reps": "10-12",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "quadricipiti"
-          ],
+          "muscoli_primari": ["quadricipiti"],
           "muscoli_secondari": [],
           "superset_con": null,
           "note": "",
@@ -100,12 +84,8 @@
           "reps": "10-12",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "abduttori"
-          ],
-          "muscoli_secondari": [
-            "glutei"
-          ],
+          "muscoli_primari": ["abduttori"],
+          "muscoli_secondari": ["glutei"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -119,14 +99,8 @@
           "reps": "3",
           "avvicinamento": 2,
           "recupero_s": null,
-          "muscoli_primari": [
-            "deltoidi_anteriori"
-          ],
-          "muscoli_secondari": [
-            "deltoidi_laterali",
-            "tricipiti",
-            "core"
-          ],
+          "muscoli_primari": ["deltoidi_anteriori"],
+          "muscoli_secondari": ["deltoidi_laterali", "tricipiti", "core"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -140,12 +114,8 @@
           "reps": "12",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "deltoidi_laterali"
-          ],
-          "muscoli_secondari": [
-            "trapezi"
-          ],
+          "muscoli_primari": ["deltoidi_laterali"],
+          "muscoli_secondari": ["trapezi"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -159,13 +129,8 @@
           "reps": "10-12",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "deltoidi_posteriori"
-          ],
-          "muscoli_secondari": [
-            "romboidi",
-            "trapezi"
-          ],
+          "muscoli_primari": ["deltoidi_posteriori"],
+          "muscoli_secondari": ["romboidi", "trapezi"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -188,10 +153,7 @@
           "avvicinamento": 0,
           "recupero_s": null,
           "muscoli_primari": [],
-          "muscoli_secondari": [
-            "deltoidi_posteriori",
-            "core"
-          ],
+          "muscoli_secondari": ["deltoidi_posteriori", "core"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -206,14 +168,8 @@
           "reps": "3",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "dorsali"
-          ],
-          "muscoli_secondari": [
-            "bicipiti",
-            "romboidi",
-            "avambracci"
-          ],
+          "muscoli_primari": ["dorsali"],
+          "muscoli_secondari": ["bicipiti", "romboidi", "avambracci"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -227,15 +183,8 @@
           "reps": "8",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "dorsali",
-            "romboidi"
-          ],
-          "muscoli_secondari": [
-            "deltoidi_posteriori",
-            "bicipiti",
-            "lombari"
-          ],
+          "muscoli_primari": ["dorsali", "romboidi"],
+          "muscoli_secondari": ["deltoidi_posteriori", "bicipiti", "lombari"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -249,13 +198,8 @@
           "reps": "8",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "dorsali"
-          ],
-          "muscoli_secondari": [
-            "romboidi",
-            "bicipiti"
-          ],
+          "muscoli_primari": ["dorsali"],
+          "muscoli_secondari": ["romboidi", "bicipiti"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -269,9 +213,7 @@
           "reps": "8",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "tricipiti"
-          ],
+          "muscoli_primari": ["tricipiti"],
           "muscoli_secondari": [],
           "superset_con": null,
           "note": "",
@@ -286,9 +228,7 @@
           "reps": "8",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "tricipiti"
-          ],
+          "muscoli_primari": ["tricipiti"],
           "muscoli_secondari": [],
           "superset_con": null,
           "note": "Gomito bloccato con l'altra mano.",
@@ -303,13 +243,8 @@
           "reps": "10-12",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "tricipiti"
-          ],
-          "muscoli_secondari": [
-            "pettorali",
-            "deltoidi_anteriori"
-          ],
+          "muscoli_primari": ["tricipiti"],
+          "muscoli_secondari": ["pettorali", "deltoidi_anteriori"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -324,11 +259,7 @@
           "avvicinamento": 0,
           "recupero_s": null,
           "muscoli_primari": [],
-          "muscoli_secondari": [
-            "quadricipiti",
-            "femorali",
-            "polpacci"
-          ],
+          "muscoli_secondari": ["quadricipiti", "femorali", "polpacci"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -351,14 +282,8 @@
           "reps": "8",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "quadricipiti",
-            "glutei"
-          ],
-          "muscoli_secondari": [
-            "adduttori",
-            "core"
-          ],
+          "muscoli_primari": ["quadricipiti", "glutei"],
+          "muscoli_secondari": ["adduttori", "core"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -372,12 +297,8 @@
           "reps": "8",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "quadricipiti"
-          ],
-          "muscoli_secondari": [
-            "glutei"
-          ],
+          "muscoli_primari": ["quadricipiti"],
+          "muscoli_secondari": ["glutei"],
           "superset_con": null,
           "note": "Giù finché il tallone tocca terra.",
           "video": "",
@@ -391,12 +312,8 @@
           "reps": "8",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "quadricipiti"
-          ],
-          "muscoli_secondari": [
-            "core"
-          ],
+          "muscoli_primari": ["quadricipiti"],
+          "muscoli_secondari": ["core"],
           "superset_con": "pliometria",
           "note": "",
           "video": "",
@@ -410,13 +327,8 @@
           "reps": "8",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "quadricipiti",
-            "polpacci"
-          ],
-          "muscoli_secondari": [
-            "glutei"
-          ],
+          "muscoli_primari": ["quadricipiti", "polpacci"],
+          "muscoli_secondari": ["glutei"],
           "superset_con": "reverse-nordic",
           "note": "",
           "video": "",
@@ -431,11 +343,7 @@
           "avvicinamento": 0,
           "recupero_s": null,
           "muscoli_primari": [],
-          "muscoli_secondari": [
-            "deltoidi_anteriori",
-            "deltoidi_laterali",
-            "core"
-          ],
+          "muscoli_secondari": ["deltoidi_anteriori", "deltoidi_laterali", "core"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -458,10 +366,7 @@
           "avvicinamento": 0,
           "recupero_s": null,
           "muscoli_primari": [],
-          "muscoli_secondari": [
-            "quadricipiti",
-            "glutei"
-          ],
+          "muscoli_secondari": ["quadricipiti", "glutei"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -484,13 +389,8 @@
           "reps": "3",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "pettorali"
-          ],
-          "muscoli_secondari": [
-            "tricipiti",
-            "deltoidi_anteriori"
-          ],
+          "muscoli_primari": ["pettorali"],
+          "muscoli_secondari": ["tricipiti", "deltoidi_anteriori"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -504,13 +404,8 @@
           "reps": "8",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "pettorali"
-          ],
-          "muscoli_secondari": [
-            "deltoidi_anteriori",
-            "tricipiti"
-          ],
+          "muscoli_primari": ["pettorali"],
+          "muscoli_secondari": ["deltoidi_anteriori", "tricipiti"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -524,9 +419,7 @@
           "reps": "8",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "pettorali"
-          ],
+          "muscoli_primari": ["pettorali"],
           "muscoli_secondari": [],
           "superset_con": null,
           "note": "",
@@ -541,12 +434,8 @@
           "reps": "10-12",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "pettorali"
-          ],
-          "muscoli_secondari": [
-            "tricipiti"
-          ],
+          "muscoli_primari": ["pettorali"],
+          "muscoli_secondari": ["tricipiti"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -560,10 +449,7 @@
           "reps": "8",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "bicipiti",
-            "avambracci"
-          ],
+          "muscoli_primari": ["bicipiti", "avambracci"],
           "muscoli_secondari": [],
           "superset_con": null,
           "note": "",
@@ -578,9 +464,7 @@
           "reps": "8",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "bicipiti"
-          ],
+          "muscoli_primari": ["bicipiti"],
           "muscoli_secondari": [],
           "superset_con": null,
           "note": "",
@@ -595,12 +479,8 @@
           "reps": "10-12",
           "avvicinamento": 0,
           "recupero_s": null,
-          "muscoli_primari": [
-            "avambracci"
-          ],
-          "muscoli_secondari": [
-            "bicipiti"
-          ],
+          "muscoli_primari": ["avambracci"],
+          "muscoli_secondari": ["bicipiti"],
           "superset_con": null,
           "note": "",
           "video": "",
@@ -630,11 +510,7 @@
           "avvicinamento": 0,
           "recupero_s": null,
           "muscoli_primari": [],
-          "muscoli_secondari": [
-            "quadricipiti",
-            "femorali",
-            "polpacci"
-          ],
+          "muscoli_secondari": ["quadricipiti", "femorali", "polpacci"],
           "superset_con": null,
           "note": "",
           "video": "",
