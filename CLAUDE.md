@@ -11,7 +11,7 @@ Only the repo owner edits data (push access). No backend.
 - [x] F4 Rest timer, set tracker, presentation, print
 - [x] F5 PWA + offline
 - [x] F6 Deploy — live at https://zagofrancesco4.github.io/scheda-palestra/
-- [ ] F7 Final review
+- [x] F7 Final review — Lighthouse mobile (live) 100/100/100/100, LCP 1.5 s, CLS 0
 
 ## Commands
 
@@ -111,6 +111,13 @@ blocchi[]: { id (unique per day), nome, categoria: forza|composto|isolamento|car
 - Invalid data fails the build → live site keeps the previous version.
 - Live URL: https://zagofrancesco4.github.io/scheda-palestra/ . Repo coordinates in `src/lib/repo.ts`
   (owner read from `<owner>.github.io` at runtime). `#/edit` = phone editing guide (GitHub app / github.com).
+
+## Known minor issues (F7, not fixed: cosmetic / out of our control)
+
+- GitHub Pages serves assets with a 10-min cache TTL (Lighthouse "cache lifetimes" insight); the SW precache
+  makes repeat visits instant anyway.
+- Presentation mode: days with many secondary muscles look mostly bronze on the small maps.
+- SVG gradient ids repeat when several anatomy maps are on screen (#/present): harmless, same definitions.
 
 ## Routes (hash)
 
