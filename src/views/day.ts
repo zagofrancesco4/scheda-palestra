@@ -1,9 +1,12 @@
 import { h } from '../components/dom';
-import { dayStats } from '../components/day-stats';
 import { weekStrip } from '../components/week-strip';
 import { blockCard } from '../components/block-card';
 import { renderDayMap, renderDetail } from '../components/detail';
 import type { DetailOptions } from '../components/detail';
+import { setTracker } from '../components/set-tracker';
+import { restTimer } from '../components/rest-timer';
+import { dayStats as dayStatsEl } from '../components/day-stats';
+import { getSets, trackerEvents } from '../lib/tracker';
 import { effectiveRest, groupBlocks, restOf } from '../lib/calc';
 import { fmtRest } from '../lib/format';
 import { href } from '../router';
@@ -59,7 +62,7 @@ export function createDayView(
   data: Scheda,
   idx: number,
   today: number,
-  opts: DetailOptions,
+  base: DetailOptions,
 ): DayView {
   const day = data.giorni[idx];
   if (!day) throw new Error(`giorno ${idx} mancante`);
@@ -67,6 +70,7 @@ export function createDayView(
   const next = data.giorni[(idx + 1) % 7];
   const isOff = day.tipo === 'riposo' || day.blocchi.length === 0;
   const isToday = idx === today;
+  const opts: DetailOptions = { ...base, extra: (b) => setTracker(b, day, data) };
 
   const pane = h('aside', { class: 'day-layout__pane', 'aria-label': 'Dettaglio esercizio' });
   const sheet = h('dialog', { class: 'sheet', 'aria-label': 'Dettaglio esercizio' });
@@ -74,6 +78,7 @@ export function createDayView(
     e.preventDefault();
     opts.onClose();
   });
+  sheet.addEventListener('close', () => restTimer().mountIn(document.body));
   sheet.addEventListener('click', (e) => {
     if (e.target === sheet) opts.onClose(); // backdrop
   });
@@ -124,7 +129,7 @@ export function createDayView(
               : null,
           ),
           h('h1', { class: 'display', tabindex: '-1' }, day.titolo),
-          isOff ? null : dayStats(day, data),
+          isOff ? null : dayStatsEl(day, data),
         ),
         isOff
           ? h(
@@ -169,12 +174,40 @@ export function createDayView(
     }
     sheet.replaceChildren(renderDetail(block, day, data, opts));
     sheet.scrollTop = 0;
-    if (!sheet.open) sheet.showModal();
+    if (!sheet.open) {
+      sheet.showModal();
+      restTimer().mountIn(sheet);
+    }
     sheet.querySelector<HTMLElement>('.detail__title')?.focus({ preventScroll: true });
   };
 
   const onMq = (): void => select(current);
   mq.addEventListener('change', onMq);
 
-  return { el, select, destroy: () => mq.removeEventListener('change', onMq) };
+  /** Card progress segments + live SETS stat. */
+  const paintProgress = (): void => {
+    for (const b of day.blocchi) {
+      const sets = getSets(day.id, b.id, b.serie);
+      el.querySelectorAll(`#b-${CSS.escape(b.id)} .block__prog i`).forEach((seg, i) =>
+        seg.classList.toggle('on', sets[i] === true),
+      );
+      el.querySelector(`#b-${CSS.escape(b.id)}`)?.toggleAttribute(
+        'data-complete',
+        sets.every(Boolean),
+      );
+    }
+    el.querySelector('.day-head .stat-row')?.replaceWith(dayStatsEl(day, data));
+  };
+  paintProgress();
+  trackerEvents.addEventListener('change', paintProgress);
+
+  return {
+    el,
+    select,
+    destroy: () => {
+      mq.removeEventListener('change', onMq);
+      trackerEvents.removeEventListener('change', paintProgress);
+      if (sheet.open) sheet.close();
+    },
+  };
 }

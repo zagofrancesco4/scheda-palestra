@@ -61,6 +61,11 @@ export function blockCard(
       h('p', { class: 'block__meta' }, blockMeta(b, day, data).join(' · ')),
       muscleTags(b),
       b.note ? h('p', { class: 'block__note' }, b.note) : null,
+      h(
+        'span',
+        { class: 'block__prog', 'aria-hidden': 'true' },
+        Array.from({ length: b.serie }, () => h('i')),
+      ),
     ),
   );
 }
