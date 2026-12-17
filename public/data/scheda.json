@@ -1,0 +1,647 @@
+{
+  "atleta": {
+    "altezza_cm": 183,
+    "peso_kg": 85
+  },
+  "recuperi_default_s": {
+    "forza": 180,
+    "composto": 90,
+    "isolamento": 60
+  },
+  "giorni": [
+    {
+      "id": "lun",
+      "nome": "LUN",
+      "titolo": "LEGS / SHOULDERS",
+      "tipo": "palestra",
+      "blocchi": [
+        {
+          "id": "warm-up-lun",
+          "nome": "Warm-up + Mobility",
+          "categoria": "mobilita",
+          "serie": 1,
+          "reps": "10'",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [],
+          "muscoli_secondari": [
+            "core",
+            "glutei"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null,
+          "durata_min": 10
+        },
+        {
+          "id": "front-squat",
+          "nome": "Front Squat",
+          "categoria": "forza",
+          "serie": 6,
+          "reps": "3",
+          "avvicinamento": 3,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "quadricipiti"
+          ],
+          "muscoli_secondari": [
+            "glutei",
+            "core"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "rdl",
+          "nome": "RDL",
+          "categoria": "composto",
+          "serie": 4,
+          "reps": "8",
+          "avvicinamento": 2,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "femorali",
+            "glutei"
+          ],
+          "muscoli_secondari": [
+            "lombari",
+            "avambracci"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "leg-extension",
+          "nome": "Leg Extension",
+          "categoria": "isolamento",
+          "serie": 3,
+          "reps": "10-12",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "quadricipiti"
+          ],
+          "muscoli_secondari": [],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "abductor",
+          "nome": "Abductor",
+          "categoria": "isolamento",
+          "serie": 3,
+          "reps": "10-12",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "abduttori"
+          ],
+          "muscoli_secondari": [
+            "glutei"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "military-press",
+          "nome": "Military Press in piedi",
+          "categoria": "forza",
+          "serie": 6,
+          "reps": "3",
+          "avvicinamento": 2,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "deltoidi_anteriori"
+          ],
+          "muscoli_secondari": [
+            "deltoidi_laterali",
+            "tricipiti",
+            "core"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "lateral-raise",
+          "nome": "Lateral Raise",
+          "categoria": "isolamento",
+          "serie": 4,
+          "reps": "12",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "deltoidi_laterali"
+          ],
+          "muscoli_secondari": [
+            "trapezi"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "reverse-pec-deck",
+          "nome": "Reverse Pec Deck",
+          "categoria": "isolamento",
+          "serie": 4,
+          "reps": "10-12",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "deltoidi_posteriori"
+          ],
+          "muscoli_secondari": [
+            "romboidi",
+            "trapezi"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        }
+      ]
+    },
+    {
+      "id": "mar",
+      "nome": "MAR",
+      "titolo": "BACK / TRICEPS + RUN",
+      "tipo": "palestra",
+      "blocchi": [
+        {
+          "id": "warm-up-mar",
+          "nome": "Warm-up",
+          "categoria": "mobilita",
+          "serie": 1,
+          "reps": "10'",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [],
+          "muscoli_secondari": [
+            "deltoidi_posteriori",
+            "core"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null,
+          "durata_min": 10
+        },
+        {
+          "id": "weighted-pull-up",
+          "nome": "Weighted Pull-up",
+          "categoria": "forza",
+          "serie": 6,
+          "reps": "3",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "dorsali"
+          ],
+          "muscoli_secondari": [
+            "bicipiti",
+            "romboidi",
+            "avambracci"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "barbell-row",
+          "nome": "Barbell Row",
+          "categoria": "composto",
+          "serie": 4,
+          "reps": "8",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "dorsali",
+            "romboidi"
+          ],
+          "muscoli_secondari": [
+            "deltoidi_posteriori",
+            "bicipiti",
+            "lombari"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "single-arm-machine-row",
+          "nome": "Single-arm Machine Row, presa neutra",
+          "categoria": "composto",
+          "serie": 4,
+          "reps": "8",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "dorsali"
+          ],
+          "muscoli_secondari": [
+            "romboidi",
+            "bicipiti"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "pushdown",
+          "nome": "Pushdown barra",
+          "categoria": "isolamento",
+          "serie": 4,
+          "reps": "8",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "tricipiti"
+          ],
+          "muscoli_secondari": [],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "overhead-extension",
+          "nome": "Overhead Extension manubrio singolo",
+          "categoria": "isolamento",
+          "serie": 4,
+          "reps": "8",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "tricipiti"
+          ],
+          "muscoli_secondari": [],
+          "superset_con": null,
+          "note": "Gomito bloccato con l'altra mano.",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "dips",
+          "nome": "Dips",
+          "categoria": "composto",
+          "serie": 3,
+          "reps": "10-12",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "tricipiti"
+          ],
+          "muscoli_secondari": [
+            "pettorali",
+            "deltoidi_anteriori"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "run-mar",
+          "nome": "Run Z2",
+          "categoria": "cardio",
+          "serie": 1,
+          "reps": "5 km",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [],
+          "muscoli_secondari": [
+            "quadricipiti",
+            "femorali",
+            "polpacci"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null,
+          "distanza_km": 5
+        }
+      ]
+    },
+    {
+      "id": "mer",
+      "nome": "MER",
+      "titolo": "FUNCTIONAL",
+      "tipo": "palestra",
+      "blocchi": [
+        {
+          "id": "back-squat",
+          "nome": "Back Squat leggero",
+          "categoria": "composto",
+          "serie": 4,
+          "reps": "8",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "quadricipiti",
+            "glutei"
+          ],
+          "muscoli_secondari": [
+            "adduttori",
+            "core"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "kb-step-down",
+          "nome": "KB Step-down eccentrico",
+          "categoria": "composto",
+          "serie": 4,
+          "reps": "8",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "quadricipiti"
+          ],
+          "muscoli_secondari": [
+            "glutei"
+          ],
+          "superset_con": null,
+          "note": "Giù finché il tallone tocca terra.",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "reverse-nordic",
+          "nome": "Reverse Nordic",
+          "categoria": "isolamento",
+          "serie": 4,
+          "reps": "8",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "quadricipiti"
+          ],
+          "muscoli_secondari": [
+            "core"
+          ],
+          "superset_con": "pliometria",
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "pliometria",
+          "nome": "Pliometria",
+          "categoria": "composto",
+          "serie": 4,
+          "reps": "8",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "quadricipiti",
+            "polpacci"
+          ],
+          "muscoli_secondari": [
+            "glutei"
+          ],
+          "superset_con": "reverse-nordic",
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "kb-halo",
+          "nome": "KB Halo",
+          "categoria": "mobilita",
+          "serie": 4,
+          "reps": "8",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [],
+          "muscoli_secondari": [
+            "deltoidi_anteriori",
+            "deltoidi_laterali",
+            "core"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        }
+      ]
+    },
+    {
+      "id": "gio",
+      "nome": "GIO",
+      "titolo": "CARDIO",
+      "tipo": "cardio",
+      "blocchi": [
+        {
+          "id": "bike-gio",
+          "nome": "Bike Z2",
+          "categoria": "cardio",
+          "serie": 1,
+          "reps": "60'",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [],
+          "muscoli_secondari": [
+            "quadricipiti",
+            "glutei"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null,
+          "durata_min": 60
+        }
+      ]
+    },
+    {
+      "id": "ven",
+      "nome": "VEN",
+      "titolo": "CHEST / BICEPS",
+      "tipo": "palestra",
+      "blocchi": [
+        {
+          "id": "bench-press",
+          "nome": "Bench Press",
+          "categoria": "forza",
+          "serie": 6,
+          "reps": "3",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "pettorali"
+          ],
+          "muscoli_secondari": [
+            "tricipiti",
+            "deltoidi_anteriori"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "incline-db-press",
+          "nome": "Incline DB Press 30°",
+          "categoria": "composto",
+          "serie": 4,
+          "reps": "8",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "pettorali"
+          ],
+          "muscoli_secondari": [
+            "deltoidi_anteriori",
+            "tricipiti"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "pec-fly",
+          "nome": "Pec Fly",
+          "categoria": "isolamento",
+          "serie": 3,
+          "reps": "8",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "pettorali"
+          ],
+          "muscoli_secondari": [],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "chest-press",
+          "nome": "Chest Press presa neutra",
+          "categoria": "composto",
+          "serie": 3,
+          "reps": "10-12",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "pettorali"
+          ],
+          "muscoli_secondari": [
+            "tricipiti"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "hammer-curl",
+          "nome": "Hammer Curl",
+          "categoria": "isolamento",
+          "serie": 4,
+          "reps": "8",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "bicipiti",
+            "avambracci"
+          ],
+          "muscoli_secondari": [],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "ez-preacher-curl",
+          "nome": "EZ Preacher Curl",
+          "categoria": "isolamento",
+          "serie": 4,
+          "reps": "8",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "bicipiti"
+          ],
+          "muscoli_secondari": [],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        },
+        {
+          "id": "reverse-curl",
+          "nome": "Reverse Curl",
+          "categoria": "isolamento",
+          "serie": 3,
+          "reps": "10-12",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [
+            "avambracci"
+          ],
+          "muscoli_secondari": [
+            "bicipiti"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null
+        }
+      ]
+    },
+    {
+      "id": "sab",
+      "nome": "SAB",
+      "titolo": "OFF",
+      "tipo": "riposo",
+      "blocchi": []
+    },
+    {
+      "id": "dom",
+      "nome": "DOM",
+      "titolo": "RUN",
+      "tipo": "corsa",
+      "blocchi": [
+        {
+          "id": "run-dom",
+          "nome": "Run Z2",
+          "categoria": "cardio",
+          "serie": 1,
+          "reps": "8 km",
+          "avvicinamento": 0,
+          "recupero_s": null,
+          "muscoli_primari": [],
+          "muscoli_secondari": [
+            "quadricipiti",
+            "femorali",
+            "polpacci"
+          ],
+          "superset_con": null,
+          "note": "",
+          "video": "",
+          "carico_kg": null,
+          "distanza_km": 8
+        }
+      ]
+    }
+  ]
+}
