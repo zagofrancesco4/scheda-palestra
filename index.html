@@ -9,7 +9,18 @@
     <title>SCHEDA</title>
   </head>
   <body>
-    <main id="app"></main>
+    <a class="skip" href="#app">Vai al contenuto</a>
+    <header class="topbar">
+      <div class="wrap topbar__inner">
+        <a class="brand" href="#/" aria-label="Scheda, settimana"
+          ><span class="brand__mark" aria-hidden="true"></span>SCHEDA</a
+        >
+        <nav class="topbar__nav" aria-label="Principale">
+          <a href="#/" data-nav="home">WEEK</a>
+        </nav>
+      </div>
+    </header>
+    <main id="app" class="wrap" tabindex="-1"></main>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -1,10 +1,50 @@
 :root {
+  /* Color — one accent only. Contrast (AA) checked in CLAUDE.md. */
   --c-bg: #0b0b0b;
   --c-surface-1: #141414;
   --c-surface-2: #1c1c1c;
   --c-line: #222;
+  --c-line-strong: #333;
   --c-text: #ededed;
-  --c-text-2: #7a7a7a;
-  --c-accent: #d2402a;
+  --c-text-2: #7a7a7a; /* on --c-bg only (4.6:1) */
+  --c-text-2-raised: #8f8f8f; /* on surfaces 1/2 (≥ 5.3:1) */
+  --c-accent: #d2402a; /* large text (≥ 24px or 19px bold), fills, strokes only */
+  --c-accent-35: rgb(210 64 42 / 0.35);
+
+  /* Type */
+  --f-display:
+    'Oswald', 'Oswald Fallback', 'Arial Narrow', sans-serif-condensed, Impact, sans-serif;
+  --f-mono: 'JetBrains Mono', 'Mono Fallback', ui-monospace, Menlo, Consolas, monospace;
+  --fs-xs: 0.75rem; /* 12 */
+  --fs-sm: 0.8125rem; /* 13 */
+  --fs-base: 0.9375rem; /* 15 */
+  --fs-md: 1.25rem; /* 20 */
+  --fs-lg: 2rem; /* 32 */
+  --fs-xl: clamp(2.5rem, 11vw, 4.5rem);
+  --fs-xxl: clamp(4.5rem, 24vw, 9rem);
+  --tracking: 0.08em;
+
+  /* Space — 8 px grid */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-6: 48px;
+  --s-8: 64px;
+  --gutter: max(var(--s-2), env(safe-area-inset-left), env(safe-area-inset-right));
+  --max-w: 1200px;
+  --tap: 44px;
+  --radius: 2px;
+
+  /* Motion */
+  --dur: 150ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
   color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0ms;
+  }
 }

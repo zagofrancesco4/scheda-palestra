@@ -1,0 +1,34 @@
+/* Self-hosted (OFL) via @fontsource, latin subset, woff2 only. */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('@fontsource/oswald/files/oswald-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2') format('woff2');
+}
+/* Metric-adjusted fallbacks to minimise layout shift while fonts swap in. */
+@font-face {
+  font-family: 'Oswald Fallback';
+  src: local('Arial Narrow Bold'), local('Arial Bold'), local('Liberation Sans Bold');
+  size-adjust: 82%;
+  ascent-override: 145%;
+}
+@font-face {
+  font-family: 'Mono Fallback';
+  src: local('Menlo'), local('Consolas'), local('DejaVu Sans Mono'), local('Courier New');
+  size-adjust: 100%;
+}
