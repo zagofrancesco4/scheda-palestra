@@ -10,7 +10,7 @@ Only the repo owner edits data (push access). No backend.
 - [x] F3 Exercise detail — anatomy map, 6 movement schemes, cues/errors, sheet/panel
 - [x] F4 Rest timer, set tracker, presentation, print
 - [x] F5 PWA + offline
-- [ ] F6 Deploy (GitHub Actions → Pages)
+- [x] F6 Deploy — live at https://zagofrancesco4.github.io/scheda-palestra/
 - [ ] F7 Final review
 
 ## Commands
